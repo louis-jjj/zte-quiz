@@ -534,13 +534,12 @@ function confirmAnsInner(){
 function showConfirmed(scroll){
   const q = curQ();
   const opts = q.type==='judge'?['正确','错误']:q.opts;
-  const okIdx = q.type==='judge' ? (q.ans==='正确'?0:1) : q.ans.split('').map(c=>c.charCodeAt(0)-65);
-  const userP = q.type==='multi' ? (quiz.confirmed[q.id]? letters2arr(letters(q.picks[q.id])) : []) : null;
+  const okIdx = q.type==='judge' ? [q.ans==='正确'?0:1] : q.ans.split('').map(c=>c.charCodeAt(0)-65);
   opts.forEach((_,i)=>{
     const el = document.getElementById('opt'+i);
     el.classList.add('disabled'); el.classList.remove('sel');
     if(okIdx.includes(i)) el.classList.add('right');
-    const picked = q.type==='multi' ? letters(q.picks[q.id]).includes(String.fromCharCode(65+i)) : (q.type==='judge'? i===(quiz.picks[q.id]??-1) : quiz.picks[q.id]===i);
+    const picked = q.type==='multi' ? letters(quiz.picks[q.id]).includes(String.fromCharCode(65+i)) : (q.type==='judge'? i===(quiz.picks[q.id]??-1) : quiz.picks[q.id]===i);
     if(picked && !okIdx.includes(i)) { el.classList.remove('right'); el.classList.add('wrong'); }
     else if(picked && okIdx.includes(i)){ el.classList.add('right'); }
     else if(!picked && !okIdx.includes(i)) el.classList.add('dim');
